@@ -47,19 +47,50 @@ Or you can skip the file and set a `GITHUB_TOKEN` environment variable before bu
 export GITHUB_TOKEN=github_pat_xxxxxxxxxxxxxxxxxxxx
 ```
 
-> **Note:** The token is compiled into the app as `BuildConfig.GITHUB_TOKEN` at build time. If you change it, **rebuild and reinstall** the app. And because the token is embedded in the APK, don't share builds of this app with anyone else.
+> **Note:** The token is compiled into the app as `BuildConfig.GITHUB_TOKEN` at build time. If you change it, **rebuild and reinstall** the app. The token is stored in the APK as plain text, and anyone who has the file can extract it with a decompiler. Keep the APK private, don't share builds with anyone else, and give the token the least access it needs and an expiry date.
 
-### 4. Build and run
+### 4. Install the app on your phone
 
-**From Android Studio:** open the project folder, let Gradle sync, choose a device or emulator, and press **Run** ▶.
+There are two ways to do this. If you just want to use the widget, Option A is easier.
 
-**From the command line:**
+#### Option A: Build an APK and install it on your phone (no Developer options needed)
 
-```bash
-./gradlew installDebug      # build and install on a connected device/emulator
-```
+1. **Build the APK:**
 
-(Use `gradlew.bat` on Windows.)
+   ```bash
+   ./gradlew assembleDebug
+   ```
+
+   (Use `gradlew.bat` on Windows.) Or, in Android Studio: **Build → Generate App Bundles or APKs → Generate APKs**.
+
+2. **Find the file.** It's saved here:
+
+   ```
+   app/build/outputs/apk/debug/app-debug.apk
+   ```
+
+   Android Studio's default *Android* project view hides the `build` folder. Use Finder or Explorer, or on macOS run `open -R app/build/outputs/apk/debug/app-debug.apk` to show the file in Finder.
+
+3. **Copy it to your phone.** Upload it to Google Drive, email it to yourself, send it with Quick Share or AirDrop, or copy it over USB.
+
+4. **Install it.** On the phone, tap the APK.
+   - Android will ask you to allow **Install unknown apps** for the app you opened the file from (Files, Drive, Chrome, etc.). Allow it.
+   - Google Play Protect may warn you that it doesn't recognise the app. That's normal for apps that don't come from the Play Store. Tap **More details → Install anyway**.
+
+5. **Delete the APK** from Drive, email or wherever you sent it. It contains your GitHub token (see the note in step 3).
+
+**Updating:** build a new APK and install it over the old one. Your cached data is kept. Debug builds are signed with your computer's debug key (`~/.android/debug.keystore`), so updates must be built on the same computer. Otherwise, uninstall the old app first.
+
+#### Option B: Install directly from your computer (for development)
+
+This needs **USB debugging** on a real phone. Go to **Settings → About phone** and tap **Build number** 7 times, then go to **Settings → Developer options** and turn on **USB debugging**. Connect the phone and accept the prompt. Emulators work without any of this.
+
+- **From Android Studio:** open the project folder, let Gradle sync, choose your device or emulator, and press **Run** ▶.
+- **From the command line:**
+
+  ```bash
+  ./gradlew installDebug      # build and install on a connected device/emulator
+  ```
 
 ### 5. Add the widget to your home screen
 
