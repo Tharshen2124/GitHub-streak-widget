@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Today, no commits yet. White ring: tinted with the streak tier color. The transparent fill is
+     required: a tinted shape without a fill color gets filled in. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="100dp" />
+    <solid android:color="@android:color/transparent" />
+    <stroke
+        android:width="2.5dp"
+        android:color="@android:color/white" />
+</shape>

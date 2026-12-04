@@ -36,6 +36,26 @@ object StreakCalculator {
         return !firstDay.isAfter(earliestFetched)
     }
 
+    /**
+     * Length of a streak that was lost by not committing yesterday, so today is the first day it
+     * shows as broken. 0 if nothing was lost (or there are already commits today).
+     */
+    fun lostStreak(dailyCommits: Map<LocalDate, Int>, today: LocalDate): Int {
+        if ((dailyCommits[today] ?: 0) > 0 || (dailyCommits[today.minusDays(1)] ?: 0) > 0) return 0
+        var day = today.minusDays(2)
+        var streak = 0
+        while ((dailyCommits[day] ?: 0) > 0) {
+            streak++
+            day = day.minusDays(1)
+        }
+        return streak
+    }
+
+    /** Streak lengths worth a celebration: the first week, two weeks, a month, and round numbers. */
+    fun isMilestone(streak: Int): Boolean = streak in MILESTONES || (streak > 0 && streak % 100 == 0)
+
+    private val MILESTONES = setOf(7, 14, 30, 50, 365)
+
     fun mondayOf(date: LocalDate): LocalDate =
         date.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
 

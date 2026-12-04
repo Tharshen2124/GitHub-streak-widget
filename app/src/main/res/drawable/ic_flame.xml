@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Streak flame: lit. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <path
+        android:pathData="M16,2.5 C17.6,7.2 23.2,9.6 25.2,15.2 C27.6,22.2 22.6,29.6 16,29.6 C9.4,29.6 4.4,24.6 5.4,18 C6,13.9 8.7,11.8 10.2,9.2 C10.9,11.8 12,13 13.4,13.6 C13.1,9.5 14.2,5.6 16,2.5 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="3" android:endX="0" android:endY="30">
+                <item android:offset="0" android:color="#FFFFC93D" />
+                <item android:offset="0.55" android:color="#FFFF9600" />
+                <item android:offset="1" android:color="#FFFF5A1F" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M16,14.6 C17.5,17.6 21.2,19.2 21.2,23 C21.2,25.8 18.9,27.8 16,27.8 C13.1,27.8 10.8,25.8 10.8,23 C10.8,19.8 14.5,18.2 16,14.6 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="15" android:endX="0" android:endY="28">
+                <item android:offset="0" android:color="#FFFFF3B0" />
+                <item android:offset="1" android:color="#FFFFD24D" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>
