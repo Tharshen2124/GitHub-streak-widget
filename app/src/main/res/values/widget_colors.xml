@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Commit streak widget, GitHub dark palette. Fixed: the card looks the same in light and dark mode. -->
+    <color name="widget_bg_start">#FF0D1117</color>
+    <color name="widget_bg_end">#FF161B22</color>
+    <color name="widget_border">#FF30363D</color>
+    <color name="widget_text">#FFE6EDF3</color>
+    <color name="widget_text_soft">#FFC9D1D9</color>
+    <color name="widget_text_muted">#FF8B949E</color>
+    <color name="widget_text_dim">#FF6E7681</color>
+    <color name="widget_day_missed">#FF21262D</color>
+    <color name="widget_day_future">#FF161B22</color>
+
+    <!-- Streak under 7 days: GitHub green. Tints must be opaque (Glance blends with SRC_ATOP). -->
+    <color name="widget_green_text">#FF3FB950</color>
+    <color name="widget_green_pill">#FF2EA043</color>
+    <color name="widget_green_glow">#FF2EA043</color>
+
+    <!-- Streak of 7+ days: on fire. -->
+    <color name="widget_fire_text">#FFFFA657</color>
+    <color name="widget_fire_pill">#FFE8772E</color>
+    <color name="widget_fire_glow">#FFF0883E</color>
+</resources>

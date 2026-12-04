@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Commit streak widget card: GitHub dark canvas with a hairline border. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="@dimen/widget_corner_radius" />
+    <gradient
+        android:angle="45"
+        android:endColor="@color/widget_bg_end"
+        android:startColor="@color/widget_bg_start"
+        android:type="linear" />
+    <stroke
+        android:width="1dp"
+        android:color="@color/widget_border" />
+</shape>

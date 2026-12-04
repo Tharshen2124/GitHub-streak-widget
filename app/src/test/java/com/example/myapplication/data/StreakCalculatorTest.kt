@@ -29,6 +29,24 @@ class StreakCalculatorTest {
     }
 
     @Test
+    fun streakLostYesterdayIsReportedToday() {
+        assertEquals(2, StreakCalculator.lostStreak(commitsOn(2, 3, 5), today))
+    }
+
+    @Test
+    fun noLostStreakWhenStillAliveOrLongGone() {
+        assertEquals(0, StreakCalculator.lostStreak(commitsOn(1, 2), today)) // still alive
+        assertEquals(0, StreakCalculator.lostStreak(commitsOn(0, 2), today)) // already restarted today
+        assertEquals(0, StreakCalculator.lostStreak(commitsOn(3, 4), today)) // lost the day before
+    }
+
+    @Test
+    fun milestones() {
+        listOf(7, 14, 30, 50, 100, 200, 365).forEach { assertTrue("$it", StreakCalculator.isMilestone(it)) }
+        listOf(0, 1, 6, 8, 99, 101).forEach { assertFalse("$it", StreakCalculator.isMilestone(it)) }
+    }
+
+    @Test
     fun weekRunsMondayToSundayWithCounts() {
         val week = StreakCalculator.week(mapOf(today to 5, today.minusDays(4) to 2), today)
         assertEquals(7, week.size)
