@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">My Application</string>
+    <string name="widget_name">Commit Streak</string>
+    <string name="widget_description">Your GitHub commit streak and commits per day, Monday to Sunday.</string>
+</resources>
